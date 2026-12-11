@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-182249-F417-RowenSkeletalQuadraticIdealsInAxialRadical",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define the skeletal subspace and the axial radical relative to the chosen generating set $X$ by\n$$\nZ(A;X)=\\bigcap_{a\\in X}\\;\\bigoplus_{\\lambda\\in S\\setminus\\{1\\}} A_\\lambda(a),\n\\qquad\nR(A;X)=\\text{the largest ideal of }A\\text{ contained in } Z(A;X).\n$$\nA subspace $Q\\subseteq A$ is skeletal if $Q\\subseteq Z(A;X)$. It is a quadratic ideal if\n$$\nU_{x,y}(z)=x(yz)+y(xz)-(xy)z\\in Q\n\\qquad\\text{for every }x,y\\in Q\\text{ and every }z\\in A.\n$$\nDoes the inclusion $Q\\subseteq R(A;X)$ hold for every skeletal quadratic ideal $Q$ in every such axial algebra with its chosen generating set?",
+          "title": "Does the Axial Radical Contain Every Skeletal Quadratic Ideal?",
+          "value": "The question asks whether closure under the quadratic operators suffices, for a skeletal subspace, to force containment in the axial radical associated with the chosen generating axes."
+        },
+        "zh": {
+          "statement": "相对于所选生成集 $X$，定义骨架子空间与轴根基\n$$\nZ(A;X)=\\bigcap_{a\\in X}\\;\\bigoplus_{\\lambda\\in S\\setminus\\{1\\}} A_\\lambda(a),\n\\qquad\nR(A;X)=\\text{包含于 } Z(A;X) \\text{ 的最大理想}.\n$$\n若子空间 $Q\\subseteq A$ 满足 $Q\\subseteq Z(A;X)$，则称 $Q$ 为骨架子空间。若对任意 $x,y\\in Q$ 及任意 $z\\in A$ 都有\n$$\nU_{x,y}(z)=x(yz)+y(xz)-(xy)z\\in Q,\n$$\n则称 $Q$ 为二次理想。对于每个这样的轴代数及其所选生成集，每个骨架二次理想 $Q$ 都满足 $Q\\subseteq R(A;X)$ 吗？",
+          "title": "轴根基是否包含每个骨架二次理想？",
+          "value": "该问探究骨架子空间在二次算子下的封闭性是否足以保证它包含于由所选生成轴确定的轴根基。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Louis Halle Rowen"
+        ],
+        "locator": "Section Five, Question Five point One, item Five, printed page Thirteen",
+        "path": "README.md",
+        "prior_credit": "Louis Halle Rowen posed this question in The Axial Radical.",
+        "revision": "c98ebee7edbaca79d37ab14337afc75cdac8ef15",
+        "sha256": "dae9c8269c6013f92decde50d73bc530479091f8360300ba4df85de414e647e0"
+      },
+      "state": "preparing",
+      "target_digest": "f28e4279256368ec3f62e6b64b14110c6ba841ed30acaaa7c4c2ea4ca8b75291"
+    }
+  }
 }
