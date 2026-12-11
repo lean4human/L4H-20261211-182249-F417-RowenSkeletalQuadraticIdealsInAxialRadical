@@ -1,0 +1,135 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F$ be a field in which $2$ is invertible. Let $A$ be a faithful commutative $F$-algebra whose multiplication may be nonassociative.",
+      "id": "field_and_multiplication",
+      "lean_fragment": "∀ (F A : Type) [Field F] [AddCommGroup A] [Module F A] [FaithfulSMul F A]\n    (mul : A →ₗ[F] Module.End F A) (spectrum : Finset F) (X : Set A),\n    let eigenspace := fun (a : A) (rho : F) => Module.End.eigenspace (mul a) rho\n    let complementOfOne : A → Submodule F A := fun a =>\n      sSup {W : Submodule F A | ∃ rho ∈ spectrum, rho ≠ 1 ∧ W = eigenspace a rho}\n    IsUnit (2 : F) →\n    (0 : F) ∈ spectrum →\n    (1 : F) ∈ spectrum →\n    (∀ rho ∈ spectrum, ∀ sigma ∈ spectrum, rho ≠ sigma → IsUnit (rho - sigma)) →\n    (∀ x y : A, mul x y = mul y x) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix a finite set $S\\subseteq F$ containing $0$ and $1$ such that the difference of any two distinct elements of $S$ is invertible.",
+      "id": "finite_scalar_set",
+      "lean_fragment": "IsUnit (2 : F) →\n    (0 : F) ∈ spectrum →\n    (1 : F) ∈ spectrum →\n    (∀ rho ∈ spectrum, ∀ sigma ∈ spectrum, rho ≠ sigma → IsUnit (rho - sigma)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $X$ be a countable set of axes that generates $A$ as an $F$-algebra.",
+      "id": "chosen_generating_axis_set",
+      "lean_fragment": "X.Countable →\n    (∀ W : Submodule F A, X ⊆ (W : Set A) →\n      (∀ x ∈ W, ∀ y ∈ W, mul x y ∈ W) → W = ⊤) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $a\\in X$, an axis is a nonzero idempotent whose left multiplication operator $L_a(z)=az$ satisfies $\\prod_{\\lambda\\in S}(L_a-\\lambda\\,\\mathrm{id}_A)=0$. Write $A_\\lambda(a)=\\{z\\in A:az=\\lambda z\\}$.",
+      "id": "axis_and_eigenspaces",
+      "lean_fragment": "(∀ a ∈ X, a ≠ 0 ∧ mul a a = a ∧\n      sSup {W : Submodule F A | ∃ rho ∈ spectrum, W = eigenspace a rho} = ⊤) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $A_\\lambda(a)=\\{z\\in A:az=\\lambda z\\}$.",
+      "id": "left_multiplication_eigenspace",
+      "lean_fragment": "let eigenspace := fun (a : A) (rho : F) => Module.End.eigenspace (mul a) rho",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigoplus_{\\lambda\\in S\\setminus\\{1\\}} A_\\lambda(a)",
+      "id": "complement_of_one",
+      "lean_fragment": "let complementOfOne : A → Submodule F A := fun a =>\n      sSup {W : Submodule F A | ∃ rho ∈ spectrum, rho ≠ 1 ∧ W = eigenspace a rho}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Z(A;X)=\\bigcap_{a\\in X}\\;\\bigoplus_{\\lambda\\in S\\setminus\\{1\\}} A_\\lambda(a),",
+      "id": "skeletal_subspace",
+      "lean_fragment": "let skeletalSpace : Submodule F A :=\n      sInf {W : Submodule F A | ∃ a ∈ X, W = complementOfOne a}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R(A;X)=\\text{the largest ideal of }A\\text{ contained in } Z(A;X).",
+      "id": "largest_ordinary_ideal",
+      "lean_fragment": "let axialRadical : Submodule F A :=\n      sSup {I : Submodule F A | I ≤ skeletalSpace ∧ ∀ x : A, ∀ y ∈ I, mul x y ∈ I}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subspace $Q\\subseteq A$ is skeletal if $Q\\subseteq Z(A;X)$.",
+      "id": "skeletal_candidate",
+      "lean_fragment": "∀ Q : Submodule F A,\n      Q ≤ skeletalSpace →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "U_{x,y}(z)=x(yz)+y(xz)-(xy)z\\in Q\n\\qquad\\text{for every }x,y\\in Q\\text{ and every }z\\in A.",
+      "id": "quadratic_ideal_operator",
+      "lean_fragment": "(∀ x ∈ Q, ∀ y ∈ Q, ∀ z : A,\n        mul x (mul y z) + mul y (mul x z) - mul (mul x y) z ∈ Q) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the inclusion $Q\\subseteq R(A;X)$ hold for every skeletal quadratic ideal $Q$ in every such axial algebra with its chosen generating set?",
+      "id": "universal_containment",
+      "lean_fragment": "∀ Q : Submodule F A,\n      Q ≤ skeletalSpace →\n      (∀ x ∈ Q, ∀ y ∈ Q, ∀ z : A,\n        mul x (mul y z) + mul y (mul x z) - mul (mul x y) z ∈ Q) →\n      Q ≤ axialRadical",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c98ebee7edbaca79d37ab14337afc75cdac8ef15",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement expresses the question for every permitted field algebra and every chosen generating axis set. It retains the two independently chosen entries of the quadratic operator and the unrestricted algebra input.",
+      "credit": "Louis Halle Rowen posed this question in The Axial Radical, Section Five, Question Five point One, item Five. His earlier lemma establishes the inclusion for skeletal ordinary ideals.",
+      "motivation": "The selected generating axes determine a subspace of elements with vanishing one components. The question asks whether closure under the quadratic operators forces a subspace of those elements into the axial radical.",
+      "statement": "Define the skeletal subspace and the axial radical relative to the chosen generating set $X$ by\n$$\nZ(A;X)=\\bigcap_{a\\in X}\\;\\bigoplus_{\\lambda\\in S\\setminus\\{1\\}} A_\\lambda(a),\n\\qquad\nR(A;X)=\\text{the largest ideal of }A\\text{ contained in } Z(A;X).\n$$\nA subspace $Q\\subseteq A$ is skeletal if $Q\\subseteq Z(A;X)$. It is a quadratic ideal if\n$$\nU_{x,y}(z)=x(yz)+y(xz)-(xy)z\\in Q\n\\qquad\\text{for every }x,y\\in Q\\text{ and every }z\\in A.\n$$\nDoes the inclusion $Q\\subseteq R(A;X)$ hold for every skeletal quadratic ideal $Q$ in every such axial algebra with its chosen generating set?",
+      "title": "Does the Axial Radical Contain Every Skeletal Quadratic Ideal?"
+    },
+    "zh": {
+      "contribution": "形式化保留对域、轴代数、所选生成轴集和候选子空间的全称量化。二次算子的两个参数分别取自候选子空间，算子的输入遍历整个代数。",
+      "credit": "Louis Halle Rowen 在《The Axial Radical》第五节问题五点一的第五问提出此题。他在第四节还证明了满足骨架条件的通常理想都包含于轴根基。",
+      "motivation": "所选生成轴确定一个由各轴的一特征分量均为零的元素组成的子空间。原题问，其中在二次算子下封闭的子空间是否必然包含于轴根基。",
+      "statement": "相对于所选生成集 $X$，定义骨架子空间与轴根基\n$$\nZ(A;X)=\\bigcap_{a\\in X}\\;\\bigoplus_{\\lambda\\in S\\setminus\\{1\\}} A_\\lambda(a),\n\\qquad\nR(A;X)=\\text{包含于 } Z(A;X) \\text{ 的最大理想}.\n$$\n若子空间 $Q\\subseteq A$ 满足 $Q\\subseteq Z(A;X)$，则称 $Q$ 为骨架子空间。若对任意 $x,y\\in Q$ 及任意 $z\\in A$ 都有\n$$\nU_{x,y}(z)=x(yz)+y(xz)-(xy)z\\in Q,\n$$\n则称 $Q$ 为二次理想。对于每个这样的轴代数及其所选生成集，每个骨架二次理想 $Q$ 都满足 $Q\\subseteq R(A;X)$ 吗？",
+      "title": "轴根基是否包含每个骨架二次理想？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-182249-F417-RowenSkeletalQuadraticIdealsInAxialRadical",
+  "review_scope": {
+    "boundary_cases": "Finite generating sets, vanishing allowed eigenspaces, the zero candidate and equality in the conclusion are all permitted. Each generating axis is nonzero and idempotent.",
+    "correspondence": {
+      "conclusion": "For each candidate subspace satisfying skeletal membership and quadratic closure, the target requires containment of that subspace in the axial radical.",
+      "correspondence": "The manuscript’s eigenspace subscripts denote scalar eigenvalues. The supremum represents the sum of eigenspaces, the infimum represents intersection, and the sum of eligible ordinary ideals gives the largest such ideal.",
+      "definitions": "The common scalar spectrum gives the axis eigenspaces. The complements of the one eigenspaces determine the skeletal intersection. The ordinary ideals inside that intersection determine the axial radical.",
+      "hypotheses": "The algebra is faithful, commutative and possibly nonassociative over a field in which two is invertible. A common finite scalar set and countably many generating axes supply the source axis condition.",
+      "reviewer": "site-review-iR9f1Kg-kv2to2XytAw-RL4RM2oC3IFnEPZu7Bq35jQ",
+      "scope": "Question Five point One item five applies to every instance of the stated algebraic data. Lemma Four point Six covers skeletal ordinary ideals and item three concerns existence of total canonical orthogonality.",
+      "source_statement": "Printed page thirteen poses as its fifth item the inclusion of every skeletal quadratic ideal in the axial radical for the specified generating axes."
+    },
+    "dependencies": "The correspondence uses the source field convention, eigenspace decomposition and explicit definitions of skeletal elements, the axial radical and quadratic ideals. The target imports Mathlib.",
+    "domains": "The frozen target quantifies over the base field, its algebra, the common finite scalar set, a chosen countable generating axis set and a candidate linear subspace. Operator inputs range over the entire algebra.",
+    "nonvacuity": "The ordinary rational field generated as a rational algebra by its unit satisfies the ambient hypotheses. Two basis axes whose product is half their sum also give a nonzero skeletal quadratic ideal spanned by their difference.",
+    "preparer": "site-publication-c98ebee7edbaca79d37ab14337afc75cdac8ef15",
+    "reviewer": "site-review-iR9f1Kg-kv2to2XytAw-RL4RM2oC3IFnEPZu7Bq35jQ",
+    "source_sha256": "dae9c8269c6013f92decde50d73bc530479091f8360300ba4df85de414e647e0",
+    "target_digest": "f28e4279256368ec3f62e6b64b14110c6ba841ed30acaaa7c4c2ea4ca8b75291"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Louis Halle Rowen"
+    ],
+    "locator": "Section Five, Question Five point One, item Five, printed page Thirteen",
+    "path": "README.md",
+    "prior_credit": "Louis Halle Rowen posed this question in The Axial Radical.",
+    "revision": "c98ebee7edbaca79d37ab14337afc75cdac8ef15",
+    "sha256": "dae9c8269c6013f92decde50d73bc530479091f8360300ba4df85de414e647e0"
+  },
+  "source_digest": "dae9c8269c6013f92decde50d73bc530479091f8360300ba4df85de414e647e0",
+  "sources": {
+    "README.md": {
+      "sha256": "dae9c8269c6013f92decde50d73bc530479091f8360300ba4df85de414e647e0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (F A : Type) [Field F] [AddCommGroup A] [Module F A] [FaithfulSMul F A]\n    (mul : A →ₗ[F] Module.End F A) (spectrum : Finset F) (X : Set A),\n    let eigenspace := fun (a : A) (rho : F) => Module.End.eigenspace (mul a) rho\n    let complementOfOne : A → Submodule F A := fun a =>\n      sSup {W : Submodule F A | ∃ rho ∈ spectrum, rho ≠ 1 ∧ W = eigenspace a rho}\n    IsUnit (2 : F) →\n    (0 : F) ∈ spectrum →\n    (1 : F) ∈ spectrum →\n    (∀ rho ∈ spectrum, ∀ sigma ∈ spectrum, rho ≠ sigma → IsUnit (rho - sigma)) →\n    (∀ x y : A, mul x y = mul y x) →\n    X.Countable →\n    (∀ W : Submodule F A, X ⊆ (W : Set A) →\n      (∀ x ∈ W, ∀ y ∈ W, mul x y ∈ W) → W = ⊤) →\n    (∀ a ∈ X, a ≠ 0 ∧ mul a a = a ∧\n      sSup {W : Submodule F A | ∃ rho ∈ spectrum, W = eigenspace a rho} = ⊤) →\n    let skeletalSpace : Submodule F A :=\n      sInf {W : Submodule F A | ∃ a ∈ X, W = complementOfOne a}\n    let axialRadical : Submodule F A :=\n      sSup {I : Submodule F A | I ≤ skeletalSpace ∧ ∀ x : A, ∀ y ∈ I, mul x y ∈ I}\n    ∀ Q : Submodule F A,\n      Q ≤ skeletalSpace →\n      (∀ x ∈ Q, ∀ y ∈ Q, ∀ z : A,\n        mul x (mul y z) + mul y (mul x z) - mul (mul x y) z ∈ Q) →\n      Q ≤ axialRadical\n",
+    "state": "preparing",
+    "target_digest": "f28e4279256368ec3f62e6b64b14110c6ba841ed30acaaa7c4c2ea4ca8b75291"
+  },
+  "target_id": "proposition"
+}

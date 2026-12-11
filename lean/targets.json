@@ -24,6 +24,30 @@
           "value": "该问探究骨架子空间在二次算子下的封闭性是否足以保证它包含于由所选生成轴确定的轴根基。"
         }
       },
+      "review": {
+        "boundary_cases": "Finite generating sets, vanishing allowed eigenspaces, the zero candidate and equality in the conclusion are all permitted. Each generating axis is nonzero and idempotent.",
+        "correspondence": {
+          "conclusion": "For each candidate subspace satisfying skeletal membership and quadratic closure, the target requires containment of that subspace in the axial radical.",
+          "correspondence": "The manuscript’s eigenspace subscripts denote scalar eigenvalues. The supremum represents the sum of eigenspaces, the infimum represents intersection, and the sum of eligible ordinary ideals gives the largest such ideal.",
+          "definitions": "The common scalar spectrum gives the axis eigenspaces. The complements of the one eigenspaces determine the skeletal intersection. The ordinary ideals inside that intersection determine the axial radical.",
+          "hypotheses": "The algebra is faithful, commutative and possibly nonassociative over a field in which two is invertible. A common finite scalar set and countably many generating axes supply the source axis condition.",
+          "reviewer": "site-review-iR9f1Kg-kv2to2XytAw-RL4RM2oC3IFnEPZu7Bq35jQ",
+          "scope": "Question Five point One item five applies to every instance of the stated algebraic data. Lemma Four point Six covers skeletal ordinary ideals and item three concerns existence of total canonical orthogonality.",
+          "source_statement": "Printed page thirteen poses as its fifth item the inclusion of every skeletal quadratic ideal in the axial radical for the specified generating axes."
+        },
+        "dependencies": "The correspondence uses the source field convention, eigenspace decomposition and explicit definitions of skeletal elements, the axial radical and quadratic ideals. The target imports Mathlib.",
+        "domains": "The frozen target quantifies over the base field, its algebra, the common finite scalar set, a chosen countable generating axis set and a candidate linear subspace. Operator inputs range over the entire algebra.",
+        "evidence": {
+          "audit_sha256": "e67205d32bd25427e85277cd746e3b23e4d17d7ca7fc822b1a51064881ddbbc4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4fe51c1590d1368f0bb881ee3aba5c4b26495f5d8d7e654c4558a970e93cd8b5"
+        },
+        "nonvacuity": "The ordinary rational field generated as a rational algebra by its unit satisfies the ambient hypotheses. Two basis axes whose product is half their sum also give a nonzero skeletal quadratic ideal spanned by their difference.",
+        "preparer": "site-publication-c98ebee7edbaca79d37ab14337afc75cdac8ef15",
+        "reviewer": "site-review-iR9f1Kg-kv2to2XytAw-RL4RM2oC3IFnEPZu7Bq35jQ",
+        "source_sha256": "dae9c8269c6013f92decde50d73bc530479091f8360300ba4df85de414e647e0",
+        "target_digest": "f28e4279256368ec3f62e6b64b14110c6ba841ed30acaaa7c4c2ea4ca8b75291"
+      },
       "source": {
         "authors": [
           "Louis Halle Rowen"
@@ -34,7 +58,7 @@
         "revision": "c98ebee7edbaca79d37ab14337afc75cdac8ef15",
         "sha256": "dae9c8269c6013f92decde50d73bc530479091f8360300ba4df85de414e647e0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f28e4279256368ec3f62e6b64b14110c6ba841ed30acaaa7c4c2ea4ca8b75291"
     }
   }
